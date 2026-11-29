@@ -5,8 +5,6 @@ import FAQ from './views/FAQ'
 import Contact from './views/Contact'
 
 
-import './App.css'
-
 function App() {
  
 
