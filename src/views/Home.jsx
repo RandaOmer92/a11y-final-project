@@ -11,7 +11,7 @@ import event9Image from '../assets/event-9.png'
 
 export default function Home() {
   return (
-    <div>
+    <div id="home">
       <h1>Algonquin Community Events</h1>
 
       <p>Welcome to our accessible events finder website</p>
