@@ -26,6 +26,7 @@ function setActiveView(viewId, moveFocus = false) {
     }
 
     views[viewId].style.display = 'block';
+    document.title = `${viewId.charAt(0).toUpperCase() + viewId.slice(1)}`;
 
     const activeLink = links[viewId];
     activeLink.classList.add('active');
