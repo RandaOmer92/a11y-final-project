@@ -1,13 +1,213 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>a11y-final-project</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <nav aria-label="Main navigation">
+        <a href="#home" id="home-link">Home</a>
+        <a href="#faq" id="faq-link">FAQ</a>
+        <a href="#contact" id="contact-link">Contact</a>
+    </nav>
+    <div class="content-container">
+        <main class="main-content" id="main-content" tabindex="-1">
+            <div id="home">
+                <h1 tabindex="-1">Algonquin Community Events</h1>
+
+                <p>Welcome to our accessible events finder website</p>
+
+                <section aria-labelledby="upcoming-events">
+                    <h2 id="upcoming-events">Upcoming Events</h2>
+                    <p>Check out the list of upcoming accessible events in your area.</p>
+                    <div class="event-row">
+                    <article class="event">
+                        <img src="assets/event-1.png" alt="Event 1">
+                        <h3>Event 1 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Join us for a welcoming community event.</p>
+                        <a href="#">Learn More about Event 1</a>
+                    </article>
+                    <article class="event">
+                        <img src="assets/event-2.png" alt="Event 2">
+                        <h3>Event 2 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Meet neighbours and enjoy a fun afternoon.</p>
+                        <a href="#">Learn More about Event 2</a>
+                    </article>
+                    <article class="event">
+                        <img src="assets/event-3.png" alt="Event 3">
+                        <h3>Event 3 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Everyone is welcome to take part.</p>
+                        <a href="#">Learn More about Event 3</a>
+                    </article>
+                    </div>
+
+                </section>
+                <section aria-labelledby="recurring-events">
+                    <h2 id="recurring-events">Recurring Events</h2>
+                    <p>Discover accessible events that happen regularly in your area.</p>
+                    <div class="event-row">
+                    <article class="event">
+                        <img src="assets/event-4.png" alt="Event 4">
+                        <h3>Event 4 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Connect with the community each week.</p>
+                        <a href="#">Learn More about Event 4</a>
+                    </article>
+                    <article class="event">
+                        <img src="assets/event-5.png" alt="Event 5">
+                        <h3>Event 5 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Discover a new activity in an accessible setting.</p>
+                        <a href="#">Learn More about Event 5</a>
+                    </article>
+                    <article class="event">
+                        <img src="assets/event-6.png" alt="Event 6">
+                        <h3>Event 6 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Make friends while sharing a favourite pastime.</p>
+                        <a href="#">Learn More about Event 6</a>
+                    </article>
+                    </div>
+                </section>
+                <section aria-labelledby="social-events">
+                    <h2 id="social-events">Social Events</h2>
+                    <p>Join accessible social events and meet new people in your community.</p>
+                    <div class="event-row">
+                    <article class="event">
+                        <img src="assets/event-7.png" alt="Event 7">
+                        <h3>Event 7 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Come together for conversation and connection.</p>
+                        <a href="#">Learn More about Event 7</a>
+                    </article>
+                    <article class="event">
+                        <img src="assets/event-8.png" alt="Event 8">
+                        <h3>Event 8 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Enjoy a relaxed social gathering nearby.</p>
+                        <a href="#">Learn More about Event 8</a>
+                    </article>
+                    <article class="event">
+                        <img src="assets/event-9.png" alt="Event 9">
+                        <h3>Event 9 title</h3>
+                        <p class="event-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Build new connections at a friendly event.</p>
+                        <a href="#">Learn More about Event 9</a>
+                    </article>
+                    </div>
+                </section>
+                <section aria-labelledby="explore-events">
+                    <h2 id="explore-events">Explore our Events</h2>
+                    <div class="button-container">
+                        <button>Social events</button>
+                        <button>Educational events</button>
+                        <button>Networking events</button>
+                        <button>Workshops</button>
+                        <button>Community events</button>
+                        <button>View All Events</button>
+                    </div>
+                </section>
+            </div>
+            
+            <div id="faq">
+                <h1 tabindex="-1">FAQ Page</h1>
+                <p>Here are some frequently asked questions and their answers:</p>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-heading">
+                            <button type="button" class="accordion-trigger" id="faq-trigger-1" aria-expanded="false" aria-controls="faq-panel-1">
+                                How do I find accessible events?
+                            </button>
+                        </h2>
+                        <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1" hidden>
+                            <p>Browse the event lists on the Home page or use the event categories to explore upcoming activities.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-heading">
+                            <button type="button" class="accordion-trigger" id="faq-trigger-2" aria-expanded="false" aria-controls="faq-panel-2">
+                                Is there a cost to attend these events?
+                            </button>
+                        </h2>
+                        <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" hidden>
+                            <p>Event costs vary. Select an event's Learn More link to view its full details, including any admission fee.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-heading">
+                            <button type="button" class="accordion-trigger" id="faq-trigger-3" aria-expanded="false" aria-controls="faq-panel-3">
+                                What accessibility information is provided?
+                            </button>
+                        </h2>
+                        <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" hidden>
+                            <p>Event details include available accessibility features so you can choose an event that meets your needs.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-heading">
+                            <button type="button" class="accordion-trigger" id="faq-trigger-4" aria-expanded="false" aria-controls="faq-panel-4">
+                                Can I suggest an event?
+                            </button>
+                        </h2>
+                        <div class="accordion-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4" hidden>
+                            <p>Yes. Use the Contact page to send us information about an accessible community event.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-heading">
+                            <button type="button" class="accordion-trigger" id="faq-trigger-5" aria-expanded="false" aria-controls="faq-panel-5">
+                                Who can I contact if I need help?
+                            </button>
+                        </h2>
+                        <div class="accordion-panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5" hidden>
+                            <p>You can reach our team through the contact form on the Contact page.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contact">
+                <h1 tabindex="-1">Contact Page</h1>
+                <p>If you have any questions or need assistance, please reach out to us using the contact form below.</p>
+                <p id="contact-instructions">Fields marked with an asterisk (*) are required.</p>
+                <form id="contact-form" aria-describedby="contact-instructions" novalidate>
+                    <div class="form-field">
+                        <label for="contact-name">Name <span aria-hidden="true">*</span></label>
+                        <input type="text" id="contact-name" name="name" autocomplete="name" required aria-describedby="contact-name-error">
+                        <span class="field-error" id="contact-name-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-phone">Phone number</label>
+                        <input type="tel" id="contact-phone" name="phone" autocomplete="tel">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-email">Email address <span aria-hidden="true">*</span></label>
+                        <input type="email" id="contact-email" name="email" autocomplete="email" required aria-describedby="contact-email-error">
+                        <span class="field-error" id="contact-email-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-topic">Topic <span aria-hidden="true">*</span></label>
+                        <select id="contact-topic" name="topic" required aria-describedby="contact-topic-error">
+                            <option value="">Select a topic</option>
+                            <option value="event-question">Question about an event</option>
+                            <option value="accessibility">Accessibility support</option>
+                            <option value="suggest-event">Suggest an event</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <span class="field-error" id="contact-topic-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="6"></textarea>
+                    </div>
+
+                    <button type="submit">Submit contact request</button>
+                    <p id="form-status" class="form-status" role="alert" aria-live="assertive" aria-atomic="true"></p>
+                </form>
+            </div>
+        </main>
+    </div>
+<script src="script.js"></script>
+</body>
 </html>

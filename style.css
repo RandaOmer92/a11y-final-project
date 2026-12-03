@@ -1,0 +1,270 @@
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 12px 16px;
+  background-color: #fff;
+  color: #000;
+  font-weight: 700;
+  transform: translateY(-100%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background-color: #333333;
+}
+
+nav a {
+  text-decoration: none;
+  color: #ffffff;
+}
+
+nav a.active {
+  font-weight: bold;
+}
+
+.content-container {
+  background-color: #0058018e;
+  color: black;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.main-content {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  background-color: #f5f3f3;
+}
+
+.main-content > div {
+  width: 100%;
+}
+
+.event-row {
+  display: flex;
+  gap: 16px;
+  align-items:normal;
+  justify-content: center;
+}
+
+.event {
+  border: 1px solid #005801;
+  border-radius: 6px;
+  width: 250px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.event img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.event h3,
+.event-description,
+.event a {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.event h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.event-description {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.event a {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.button-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+button {
+  padding: 16px 32px;
+  background-color: #005801;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #5a5266;
+}
+
+.accordion {
+  border-top: 1px solid #777;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #777;
+}
+
+.accordion-heading {
+  margin: 0;
+}
+
+.accordion-trigger {
+  width: 100%;
+  padding: 16px 40px 16px 0;
+  position: relative;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+}
+
+.accordion-trigger::after {
+  content: '+';
+  position: absolute;
+  right: 12px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.accordion-trigger[aria-expanded='true']::after {
+  content: '\2212';
+}
+
+.accordion-trigger:hover {
+  background-color: #e2e2e2;
+}
+
+.accordion-trigger:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: -3px;
+}
+
+.accordion-panel {
+  padding: 0 16px 16px;
+}
+
+.accordion-panel p {
+  margin: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+form label {
+  font-weight: bold;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+form input,
+form textarea,
+form select {
+  padding: 8px;
+  border: 1px solid #666;
+  border-radius: 4px;
+  font: inherit;
+  background-color: #fff;
+  color: #000;
+  box-sizing: border-box;
+}
+
+form input:focus-visible,
+form textarea:focus-visible,
+form select:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 1px;
+}
+
+form [aria-invalid='true'] {
+  border: 2px solid #b00020;
+}
+
+.field-error {
+  min-height: 1.2em;
+  color: #8b0000;
+  font-weight: 600;
+}
+
+.form-status {
+  min-height: 1.5em;
+  margin: 0;
+  font-weight: 600;
+}
+
+form button {
+  padding: 8px 16px;
+  background-color: #6b6375;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #5a5266;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .event-row {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 460px) {
+  .main-content {
+    flex-direction: column;
+  }
+
+  .event-row {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .button-container {
+    grid-template-columns: 1fr;
+  }
+}
