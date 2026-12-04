@@ -3,6 +3,14 @@ body {
   font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
+p {
+  white-space: pre-line;
+}
+
+.bold {
+  font-weight: bold;
+}
+
 .skip-link {
   position: absolute;
   top: 0;
@@ -254,6 +262,14 @@ form button {
 
 form button:hover {
   background-color: #5a5266;
+}
+
+footer {
+  text-align: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: #333333;
+  color: #fff;
 }
 
 #event-modal {
