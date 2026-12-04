@@ -135,8 +135,11 @@ button:hover {
 
 .accordion-trigger {
   width: 100%;
-  padding: 16px 40px 16px 0;
-  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 12px 16px 16px;
   border-radius: 0;
   background: transparent;
   color: #000;
@@ -146,15 +149,18 @@ button:hover {
 }
 
 .accordion-trigger::after {
-  content: '+';
-  position: absolute;
-  right: 12px;
-  font-size: 1.5rem;
-  line-height: 1;
+  content: "";
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: 4px;
 }
 
 .accordion-trigger[aria-expanded='true']::after {
-  content: '\2212';
+  transform: rotate(-135deg);
 }
 
 .accordion-trigger:hover {
