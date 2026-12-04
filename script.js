@@ -26,7 +26,8 @@ function setActiveView(viewId, moveFocus = false) {
     }
 
     views[viewId].style.display = 'block';
-    document.title = `${viewId.charAt(0).toUpperCase() + viewId.slice(1)}`;
+const titles = { home: 'Home', faq: 'FAQ', contact: 'Contact' };
+    document.title = `${titles[viewId]} - Algonquin Community Events`;
 
     const activeLink = links[viewId];
     activeLink.classList.add('active');
