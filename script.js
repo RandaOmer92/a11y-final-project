@@ -27,9 +27,10 @@ const $eventModalClose = document.querySelector('.modal-close');
 const eventLinks = [...document.querySelectorAll('.event-link')];
 let modalTrigger = null;
 
-function showEventModal(trigger, title, imageSrc, description) {
+function showEventModal(trigger, title, imageSrc, imageAlt, description) {
     $eventModalTitle.textContent = title;
     $eventModalImage.src = imageSrc;
+    $eventModalImage.alt = imageAlt;
     $eventModalDescription.textContent = description;
     modalTrigger = trigger;
     $eventModal.showModal();
