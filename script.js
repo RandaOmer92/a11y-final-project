@@ -6,7 +6,7 @@ const views = {
 };
 
 //mapping of link IDs to their corresponding DOM elements
-const links = {
+const navLinks = {
     home: document.getElementById('home-link'),
     faq: document.getElementById('faq-link'),
     contact: document.getElementById('contact-link')
@@ -17,6 +17,33 @@ const titles = {
     home: 'Home',
     faq: 'FAQ', 
     contact: 'Contact' };
+
+const $eventModal = document.getElementById('event-modal');
+const $eventModalTitle = document.getElementById('event-modal-title');
+const $eventModalImage = document.getElementById('event-modal-image');
+const $eventModalDescription = document.getElementById('event-modal-description');
+const $eventModalClose = document.querySelector('.modal-close');
+
+const eventLinks = [...document.querySelectorAll('.event-link')];
+let modalTrigger = null;
+
+function showEventModal(trigger, title, imageSrc, description) {
+    $eventModalTitle.textContent = title;
+    $eventModalImage.src = imageSrc;
+    $eventModalDescription.textContent = description;
+    modalTrigger = trigger;
+    $eventModal.showModal();
+}
+
+$eventModalClose.addEventListener('click', () => {
+    $eventModal.close();
+});
+
+$eventModal.addEventListener('close', () => {
+    modalTrigger?.focus();
+});
+
+
 
 //get the view ID from the current URL hash, defaulting to 'home' if not found
 function getViewFromHash() {
@@ -30,15 +57,15 @@ function setActiveView(viewId, moveFocus = false) {
         views[view].style.display = 'none';
     }
     //deactivate all links
-    for (const link in links) {
-        links[link].classList.remove('active');
-        links[link].removeAttribute('aria-current');
+    for (const link in navLinks) {
+        navLinks[link].classList.remove('active');
+        navLinks[link].removeAttribute('aria-current');
     }
     //show the active view and update the title
     views[viewId].style.display = 'block';
     document.title = `${titles[viewId]} - Algonquin Community Events`;
     //activate the corresponding link
-    const activeLink = links[viewId];
+    const activeLink = navLinks[viewId];
     activeLink.classList.add('active');
     activeLink.setAttribute('aria-current', 'page');
     //move focus to the active view's heading if requested
@@ -52,7 +79,7 @@ setActiveView(getViewFromHash());
 
 //add click event listeners to navigation links
 for (const viewId in views) {
-    const link = links[viewId];
+    const link = navLinks[viewId];
 
     link.addEventListener('click', (event) => {
         event.preventDefault();

@@ -65,6 +65,9 @@ nav a.active {
 }
 
 .event {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   border: 1px solid #005801;
   border-radius: 6px;
   width: 250px;
@@ -81,7 +84,7 @@ nav a.active {
 
 .event h3,
 .event-description,
-.event a {
+.event-link {
   margin-left: 16px;
   margin-right: 16px;
 }
@@ -96,7 +99,7 @@ nav a.active {
   margin-bottom: 16px;
 }
 
-.event a {
+.event-link {
   display: inline-block;
   margin-bottom: 16px;
 }
@@ -119,6 +122,12 @@ button {
 
 button:hover {
   background-color: #5a5266;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #000000;
 }
 
 .accordion {
@@ -245,6 +254,42 @@ form button {
 
 form button:hover {
   background-color: #5a5266;
+}
+
+#event-modal {
+  max-width: 600px;
+  width: calc(100% - 32px);
+  max-height: calc(100vh - 32px);
+  padding: 16px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 4px;
+}
+
+#event-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#event-modal .modal-content {
+  background-color: #fff;
+  padding: 16px;
+  border-radius: 4px;
+  max-width: 600px;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+#event-modal img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 16px;
+}
+
+#event-modal .modal-close {
+  font-size: 1.5rem;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
