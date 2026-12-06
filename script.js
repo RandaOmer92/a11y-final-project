@@ -120,25 +120,93 @@ accordionTriggers.forEach((trigger) => {
 //contact form functionality
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
-//list of required fields in the contact form
-const requiredFields = [
-    document.getElementById('contact-name'),
-    document.getElementById('contact-email'),
-    document.getElementById('contact-topic')
+const errorSummary = document.getElementById('error-summary');
+const errorSummaryTitle = document.getElementById('error-summary-title');
+const errorList = document.getElementById('error-list');
+
+const nameInput = document.getElementById('contact-name');
+const emailInput = document.getElementById('contact-email');
+const topicSelect = document.getElementById('contact-topic');
+const roleRadios = [...document.querySelectorAll('input[name="role"]')];
+const copyCheckbox = document.getElementById('contact-copy');
+
+//each required field: the inputs it covers, where its error goes, where the summary link sends focus, and its check
+const contactRules = [
+    {
+        inputs: [nameInput],
+        errorId: 'contact-name-error',
+        focusId: 'contact-name',
+        validate: () => (nameInput.value.trim() ? '' : 'Enter your name.')
+    },
+    {
+        inputs: [emailInput],
+        errorId: 'contact-email-error',
+        focusId: 'contact-email',
+        validate: () => {
+            if (!emailInput.value.trim()) return 'Enter your email address.';
+            if (emailInput.validity.typeMismatch) return 'Enter an email address in the correct format, like name@example.com.';
+            return '';
+        }
+    },
+    {
+        inputs: [topicSelect],
+        errorId: 'contact-topic-error',
+        focusId: 'contact-topic',
+        validate: () => (topicSelect.value ? '' : 'Select a topic.')
+    },
+    {
+        inputs: roleRadios,
+        errorId: 'contact-role-error',
+        focusId: 'role-student',
+        validate: () => (roleRadios.some((radio) => radio.checked) ? '' : 'Select which best describes you.')
+    }
 ];
 
-function clearFieldError(field) {
-    const error = document.getElementById(`${field.id}-error`);
+//show or clear one field's inline error
+function setFieldError(rule, message) {
+    const error = document.getElementById(rule.errorId);
 
-    field.removeAttribute('aria-invalid');
-    if (error) {
+    if (message) {
+        //"Error:" is read by screen readers only, so the meaning does not rely on the red colour
+        error.innerHTML = '<span class="visually-hidden">Error: </span>';
+        error.append(message);
+        rule.inputs.forEach((input) => input.setAttribute('aria-invalid', 'true'));
+    } else {
         error.textContent = '';
+        rule.inputs.forEach((input) => input.removeAttribute('aria-invalid'));
     }
 }
-//add input and change event listeners to clear field errors
-requiredFields.forEach((field) => {
-    field.addEventListener('input', () => clearFieldError(field));
-    field.addEventListener('change', () => clearFieldError(field));
+
+//build the error summary: a heading plus one link per problem
+function showErrorSummary(errors) {
+    errorList.innerHTML = '';
+    errorSummaryTitle.textContent = errors.length === 1
+        ? 'There is 1 problem with your request'
+        : `There are ${errors.length} problems with your request`;
+
+    errors.forEach(({ rule, message }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `#${rule.focusId}`;
+        link.textContent = message;
+        link.addEventListener('click', (event) => {
+            //stop the hash from changing, because the router would treat it as a new view
+            event.preventDefault();
+            document.getElementById(rule.focusId).focus();
+        });
+        item.appendChild(link);
+        errorList.appendChild(item);
+    });
+
+    errorSummary.hidden = false;
+}
+
+//clear a field's error as soon as the user changes it
+contactRules.forEach((rule) => {
+    rule.inputs.forEach((input) => {
+        input.addEventListener('input', () => setFieldError(rule, ''));
+        input.addEventListener('change', () => setFieldError(rule, ''));
+    });
 });
 
 //handle contact form submission
@@ -146,32 +214,32 @@ contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
     formStatus.textContent = '';
 
-    //get a list of all invalid fields
-    const invalidFields = requiredFields.filter((field) => !field.checkValidity());
-
-    //clear previous error messages for all required fields
-    requiredFields.forEach(clearFieldError);
-    
-    //mark all invalid fields with an error message
-    invalidFields.forEach((field) => {
-        const error = document.getElementById(`${field.id}-error`);
-        let message = 'This field is required.';
-
-        if (field.validity.typeMismatch) {
-            message = 'Enter a valid email address.';
+    //check every rule and collect the problems
+    const errors = [];
+    contactRules.forEach((rule) => {
+        const message = rule.validate();
+        setFieldError(rule, message);
+        if (message) {
+            errors.push({ rule, message });
         }
-
-        field.setAttribute('aria-invalid', 'true');
-        error.textContent = message;
     });
-    //if there are invalid fields, display an error message and focus the first invalid field
-    if (invalidFields.length > 0) {
-        const fieldNames = invalidFields.map((field) => field.labels[0].textContent.replace('*', '').trim());
-        formStatus.textContent = `Please correct the following fields: ${fieldNames.join(', ')}.`;
-        invalidFields[0].focus();
+
+    //if there are problems, show the summary and move focus to it so screen readers read the list
+    if (errors.length > 0) {
+        showErrorSummary(errors);
+        errorSummary.focus();
         return;
     }
-    //display success message and reset form
+
+    //success: build the confirmation before the form is reset
+    errorSummary.hidden = true;
+    const name = nameInput.value.trim();
+    const topic = topicSelect.options[topicSelect.selectedIndex].text;
+    const copyNote = copyCheckbox.checked ? ` A copy will be sent to ${emailInput.value.trim()}.` : '';
     contactForm.reset();
-    formStatus.textContent = 'Your contact request was submitted successfully.';
+
+    //short delay so screen readers announce the message even if it is the same as last time
+    setTimeout(() => {
+        formStatus.textContent = `Thanks, ${name}. Your message about "${topic}" was sent.${copyNote}`;
+    }, 100);
 });

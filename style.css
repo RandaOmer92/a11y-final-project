@@ -399,6 +399,8 @@ fieldset.form-field legend {
 }
 
 .error-summary a {
+  display: inline-block;
+  padding: 4px 0;
   color: #8b0000;
   font-weight: 600;
 }
@@ -406,4 +408,17 @@ fieldset.form-field legend {
 .error-summary:focus {
   outline: 3px solid #005fcc;
   outline-offset: 2px;
+}
+
+/* hides text visually but keeps it for screen readers (used for "Error:") */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
