@@ -252,6 +252,7 @@ form [aria-invalid='true'] {
 }
 
 form button {
+  font: inherit;
   padding: 8px 16px;
   background-color: #6b6375;
   color: #fff;
@@ -334,4 +335,75 @@ footer {
   .button-container {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Contact form: accessibility additions ---------- */
+.required {
+  font-weight: normal;
+}
+
+.field-hint {
+  color: #4a4a4a;
+  font-size: 0.95rem;
+}
+
+fieldset.form-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+fieldset.form-field legend {
+  font-weight: bold;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice label {
+  font-weight: normal;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  accent-color: #005801;
+}
+
+.error-summary {
+  border: 3px solid #b00020;
+  border-radius: 4px;
+  background-color: #fff;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  max-width: 600px;
+  box-sizing: border-box;
+}
+
+.error-summary h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.error-summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.error-summary a {
+  color: #8b0000;
+  font-weight: 600;
+}
+
+.error-summary:focus {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
 }
